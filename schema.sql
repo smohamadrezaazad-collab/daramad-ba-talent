@@ -1,4 +1,4 @@
--- این اسکریپت را در Supabase Dashboard > SQL Editor اجرا کنید.
+ُُ-- این اسکریپت را در Supabase Dashboard > SQL Editor اجرا کنید.
 -- رمز عبور کاربران در جدول شما ذخیره نمی‌شود؛ Supabase Auth آن را مدیریت می‌کند.
 
 create table if not exists public.profiles (
