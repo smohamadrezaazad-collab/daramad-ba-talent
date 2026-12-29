@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>درآمد با استعداد | ورود و ثبت‌نام</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="logo">د</div>
+      <div>
+        <h1>درآمد با استعداد</h1>
+        <p>ورود و ثبت‌نام کاربران</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="loginTab" type="button">ورود</button>
+        <button class="tab" id="signupTab" type="button">ساخت حساب</button>
+      </div>
+
+      <form id="authForm">
+        <label for="email">ایمیل</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ نویسه">
+
+        <div id="nameWrap" class="hidden">
+          <label for="displayName">نام نمایشی</label>
+          <input id="displayName" type="text" maxlength="60" placeholder="نامی که در سایت نمایش داده می‌شود">
+        </div>
+
+        <button class="submit" id="submitBtn" type="submit">ورود</button>
+      </form>
+
+      <p id="message" class="message" aria-live="polite"></p>
+      <button id="logoutBtn" class="logout hidden" type="button">خروج از حساب</button>
+    </section>
+
+    <footer>نسخه آزمایشی اتصال به احراز هویت امن Supabase</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
