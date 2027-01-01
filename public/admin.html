@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت | درآمد با استعداد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;font-family:Tahoma,Arial;color:#17233b}
+header{background:#172554;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+main{width:90%;max-width:1100px;margin:35px auto}
+h1{font-size:25px}
+.card{background:white;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 5px 20px #0000000a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.stat{background:#eff6ff;padding:20px;border-radius:12px}
+.stat strong{display:block;font-size:28px;margin-top:12px;color:#2563eb}
+button{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-family:inherit}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:right;padding:13px;border-bottom:1px solid #e5e7eb}
+.message{color:#64748b}
+.error{color:#dc2626}
+@media(max-width:600px){main{width:94%}.card{padding:15px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h2>✦ مدیریت درآمد با استعداد</h2>
+  <button onclick="logout()">خروج</button>
+</header>
+
+<main>
+  <h1>سلام مدیر 👋</h1>
+  <p>به پنل مدیریت سایت خوش آمدی.</p>
+
+  <div class="stats">
+    <div class="stat">تعداد کاربران<strong id="count">...</strong></div>
+    <div class="stat">وضعیت پنل<strong>فعال</strong></div>
+  </div>
+
+  <section class="card">
+    <h2>مدیریت کاربران</h2>
+    <p id="message" class="message">در حال دریافت کاربران...</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>شناسه</th><th>نام کاربری</th><th>تاریخ عضویت</th></tr>
+        </thead>
+        <tbody id="users"></tbody>
+      </table>
+    </div>
+    <button onclick="loadUsers()">بروزرسانی فهرست</button>
+  </section>
+</main>
+
+<script>
+async function loadUsers(){
+  const message=document.getElementById("message");
+  const tbody=document.getElementById("users");
+  message.textContent="در حال دریافت...";
+  tbody.replaceChildren();
+
+  try{
+    const check=await fetch("/api/admin/check",{credentials:"same-origin"});
+    if(check.status===401){
+      location.href="/";
+      return;
+    }
+    if(check.status===403){
+      message.textContent="شما اجازه ورود به مدیریت را ندارید.";
+      message.className="message error";
+      return;
+    }
+    if(!check.ok) throw new Error("خطا در بررسی دسترسی");
+
+    const response=await fetch("/api/admin/users",{credentials:"same-origin"});
+    if(!response.ok) throw new Error("دریافت کاربران ناموفق بود");
+
+    const data=await response.json();
+    document.getElementById("count").textContent=data.users.length;
+
+    data.users.forEach(user=>{
+      const tr=document.createElement("tr");
+      [user.id,user.username,new Date(user.created_at).toLocaleString("fa-IR")]
+        .forEach(value=>{
+          const td=document.createElement("td");
+          td.textContent=value;
+          tr.appendChild(td);
+        });
+      tbody.appendChild(tr);
+    });
+
+    message.textContent="فهرست کاربران با موفقیت دریافت شد.";
+    message.className="message";
+  }catch(error){
+    message.textContent=error.message;
+    message.className="message error";
+  }
+}
+
+async function logout(){
+  await fetch("/api/logout",{method:"POST",credentials:"same-origin"});
+  location.href="/";
+}
+
+loadUsers();
+</script>
+</body>
+</html>
