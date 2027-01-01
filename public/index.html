@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>درآمد با استعداد | ورود و ثبت‌نام</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="logo">د</div>
+      <div>
+        <h1>درآمد با استعداد</h1>
+        <p>ورود و ثبت‌نام کاربران</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" id="loginTab" type="button">ورود</button>
+        <button class="tab" id="signupTab" type="button">ساخت حساب</button>
+      </div>
+
+      <form id="authForm">
+        <label for="username">نام کاربری</label>
+        <input id="username" type="text" minlength="3"
+          maxlength="24" required placeholder="نام کاربری انگلیسی">
+
+        <label for="password">رمز عبور</label>
+        <input id="password" type="password" minlength="10"
+          maxlength="72" required placeholder="حداقل ۱۰ نویسه">
+
+        <div id="nameWrap" class="hidden">
+          <label for="displayName">نام نمایشی</label>
+          <input id="displayName" type="text" maxlength="60"
+            placeholder="نام نمایشی">
+        </div>
+
+        <button class="submit" id="submitBtn" type="submit">ورود</button>
+      </form>
+
+      <p id="message" class="message" aria-live="polite"></p>
+      <button id="logoutBtn" class="logout hidden" type="button">خروج از حساب</button>
+    </section>
+
+    <footer>درآمد با استعداد</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
