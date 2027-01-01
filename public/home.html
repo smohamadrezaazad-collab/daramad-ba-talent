@@ -1,48 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>درآمد با استعداد</title>
-<link rel="stylesheet" href="style.css">
 <style>
-.home {max-width:900px;margin:35px auto;padding:20px}
-.card {background:white;padding:22px;border-radius:15px;margin:15px 0}
-a,button {background:#1769aa;color:white;padding:12px 18px;border:0;border-radius:9px;text-decoration:none;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f5f7fb;color:#17233b}
+header{background:#fff;padding:17px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000b;position:sticky;top:0;z-index:2}
+.logo{font-size:23px;font-weight:bold;color:#2563eb}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#35415a;text-decoration:none;font-size:14px}
+.btn{background:#2563eb;color:white;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.hero{margin:30px auto;width:86%;padding:55px 35px;border-radius:22px;background:linear-gradient(120deg,#172554,#2563eb);color:white}
+.hero h1{font-size:34px;line-height:1.7}
+.hero p{line-height:2;color:#e0eaff}
+.container{width:86%;margin:35px auto}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 22px #182b4b0b;margin-top:15px}
+.category{font-size:17px;font-weight:bold}
+.category span{font-size:27px;display:block;margin-bottom:12px}
+.project h3{margin-top:5px}
+.project p{color:#64748b;line-height:1.9;font-size:14px}
+.price{color:#15803d;font-weight:bold;margin:15px 0}
+.tag{background:#eff6ff;color:#2563eb;padding:7px 10px;border-radius:8px;font-size:12px}
+footer{background:#172554;color:#dbeafe;padding:30px 7%;margin-top:50px;line-height:2}
+input,textarea,select{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #d8deea;border-radius:9px;font-family:inherit}
+.hidden{display:none}
+@media(max-width:600px){header{padding:15px;align-items:flex-start;gap:12px;flex-direction:column}.hero,.container{width:92%}.hero h1{font-size:25px}.hero{padding:30px 20px}}
 </style>
 </head>
 <body>
-<main class="home">
+
 <header>
-<h1>درآمد با استعداد</h1>
-<p>بازار انجام پروژه و کسب درآمد</p>
+<div class="logo">✦ درآمد با استعداد</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#categories">دسته‌بندی‌ها</a>
+<a href="#projects">پروژه‌ها</a>
+<a href="#submit">ثبت پروژه</a>
+<a href="#messages">پیام‌ها</a>
+</nav>
+<a class="btn" href="#submit">ثبت پروژه</a>
 </header>
 
-<div class="card">
-<h2>به درآمد با استعداد خوش آمدید!</h2>
-<p>اینجا می‌توانید پروژه ثبت کنید یا پروژه‌های دیگران را انجام دهید.</p>
-</div>
+<section class="hero" id="home">
+<h1>استعدادت رو به درآمد تبدیل کن! 🚀</h1>
+<p>پروژه پیدا کن، مهارتت رو نشان بده و از توانایی‌هات درآمد کسب کن.</p>
+<a class="btn" href="#projects">مشاهده پروژه‌ها</a>
+</section>
 
-<div class="card">
-<h2>دسته‌بندی پروژه‌ها</h2>
-<p>تایپ | Word | Excel | طراحی | برنامه‌نویسی | سایر پروژه‌ها</p>
+<main class="container">
+<section id="categories">
+<div class="section-title"><h2>دسته‌بندی پروژه‌ها</h2></div>
+<div class="grid">
+<div class="card category"><span>⌨️</span>تایپ</div>
+<div class="card category"><span>📄</span>Word</div>
+<div class="card category"><span>📊</span>Excel</div>
+<div class="card category"><span>🎨</span>طراحی</div>
+<div class="card category"><span>💻</span>برنامه‌نویسی</div>
+<div class="card category"><span>✨</span>سایر پروژه‌ها</div>
 </div>
+</section>
 
-<div class="card">
-<h2>ثبت پروژه</h2>
-<p>پروژه خود را معرفی کنید تا افراد برای انجام آن درخواست بدهند.</p>
-<button onclick="alert('بخش ثبت پروژه در مرحله بعد ساخته می‌شود.')">ثبت پروژه جدید</button>
+<section id="projects" style="margin-top:45px">
+<div class="section-title">
+<h2>پروژه‌های تازه</h2>
+<span class="tag">فرصت‌های کاری</span>
 </div>
-
-<div class="card">
-<h2>پروژه‌های موجود</h2>
-<p>هنوز پروژه‌ای ثبت نشده است.</p>
+<div class="grid">
+<div class="card project">
+<span class="tag">تایپ</span>
+<h3>تایپ چند صفحه متن فارسی</h3>
+<p>تایپ دقیق متن در فایل Word.</p>
+<div class="price">دستمزد: توافقی</div>
+<button class="btn" onclick="alert('بخش درخواست انجام پروژه در مرحله بعد فعال می‌شود.')">مشاهده پروژه</button>
 </div>
+<div class="card project">
+<span class="tag">Excel</span>
+<h3>ساخت جدول در اکسل</h3>
+<p>مرتب‌سازی اطلاعات در فایل Excel.</p>
+<div class="price">دستمزد: توافقی</div>
+<button class="btn" onclick="alert('بخش درخواست انجام پروژه در مرحله بعد فعال می‌شود.')">مشاهده پروژه</button>
+</div>
+<div class="card project">
+<span class="tag">Word</span>
+<h3>صفحه‌آرایی فایل Word</h3>
+<p>مرتب‌سازی و قالب‌بندی یک سند.</p>
+<div class="price">دستمزد: توافقی</div>
+<button class="btn" onclick="alert('بخش درخواست انجام پروژه در مرحله بعد فعال می‌شود.')">مشاهده پروژه</button>
+</div>
+</div>
+</section>
 
+<section id="submit" style="margin-top:45px">
+<h2>ثبت پروژه جدید</h2>
 <div class="card">
+<p>مشخصات پروژه‌ات را وارد کن.</p>
+<form onsubmit="event.preventDefault();alert('این فرم فعلاً نمایشی است؛ ذخیره واقعی پروژه را در مرحله بعد وصل می‌کنیم.')">
+<label>عنوان پروژه</label>
+<input required placeholder="مثلاً تایپ فایل Word">
+<label>دسته‌بندی</label>
+<select><option>تایپ</option><option>Word</option><option>Excel</option><option>طراحی</option><option>برنامه‌نویسی</option><option>سایر</option></select>
+<label>توضیحات پروژه</label>
+<textarea required rows="4" placeholder="توضیحات پروژه را بنویسید"></textarea>
+<label>دستمزد پیشنهادی (تومان)</label>
+<input type="number" min="0" placeholder="مبلغ به تومان">
+<button class="btn" type="submit">ثبت پروژه</button>
+</form>
+</div>
+</section>
+
+<section id="messages" style="margin-top:45px">
 <h2>پیام‌ها و درخواست‌ها</h2>
-<p>در این بخش پیام‌ها و درخواست‌های پروژه نمایش داده می‌شوند.</p>
+<div class="card">
+<p>هنوز پیام یا درخواست جدیدی ندارید.</p>
 </div>
+</section>
 </main>
+
+<footer>
+<h2>درآمد با استعداد</h2>
+<p>مهارتت را به فرصت تبدیل کن.</p>
+<p>بازار پروژه برای افراد با استعداد</p>
+</footer>
 </body>
 </html>
+
