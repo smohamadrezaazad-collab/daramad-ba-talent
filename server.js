@@ -1,4 +1,5 @@
 
+
 const express = require("express");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
@@ -10,7 +11,8 @@ const crypto = require("crypto");
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
 
-if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET ||
+if (!process.env.DATABASE_URL ||
+    !process.env.SESSION_SECRET ||
     process.env.SESSION_SECRET.length < 32 ||
     !process.env.ADMIN_USERNAME) {
   console.error("Missing required environment variables.");
@@ -110,7 +112,6 @@ function requireAuth(req, res, next) {
   next();
 }
 
-// فقط حساب مدیر اجازه دسترسی دارد
 async function requireAdmin(req, res, next) {
   try {
     const result = await pool.query(
@@ -214,9 +215,21 @@ app.get("/api/me", requireAuth, async (req, res) => {
   res.json({ user: result.rows[0] });
 });
 
-// آزمایش دسترسی مدیر
 app.get("/api/admin/check", requireAuth, requireAdmin, (req, res) => {
   res.json({ ok: true, message: "دسترسی مدیر تأیید شد." });
+});
+
+app.get("/api/admin/users", requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT id, username, created_at FROM users ORDER BY created_at DESC"
+    );
+
+    res.json({ users: result.rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "خطا در دریافت کاربران" });
+  }
 });
 
 app.post("/api/logout", (req, res) => {
@@ -242,4 +255,3 @@ createTables()
     console.error("Database connection failed:", err);
     process.exit(1);
   });
-
