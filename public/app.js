@@ -46,13 +46,7 @@
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "خطا در ورود");
 
-      say(
-        mode === "signup"
-          ? "حساب ساخته شد و وارد شدید."
-          : "با موفقیت وارد شدید.",
-        "success"
-      );
-      logoutBtn.classList.remove("hidden");
+      window.location.href = "/home.html";
     } catch (err) {
       say(err.message || "اتصال به سرور برقرار نشد.", "error");
     } finally {
@@ -61,25 +55,16 @@
   };
 
   logoutBtn.onclick = async () => {
-    try {
-      const response = await fetch("/api/logout", {
-        method: "POST",
-        credentials: "same-origin"
-      });
-      if (!response.ok) throw new Error();
-      logoutBtn.classList.add("hidden");
-      say("از حساب خارج شدید.");
-    } catch {
-      say("خروج انجام نشد.", "error");
-    }
+    await fetch("/api/logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+    window.location.href = "/";
   };
 
   fetch("/api/me", { credentials: "same-origin" })
-    .then(async response => {
-      if (!response.ok) return;
-      const data = await response.json();
-      say("وارد شده‌اید: " + data.user.username, "success");
-      logoutBtn.classList.remove("hidden");
+    .then(response => {
+      if (response.ok) window.location.href = "/home.html";
     })
     .catch(() => {});
 })();
